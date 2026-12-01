@@ -1,42 +1,56 @@
 ﻿#include <iostream>
 using namespace std;
 
+void zadanie_1();
+void zadanie_2();
 
-//int main() {
-/*	struct Ponit {
-	int x = 55;
-	int y = 87;
-};
-
-	p1.x = 
-
-
-
-
-
-
-*/
-
-
-// zadanie 2
-	/*struct Bok {
-		int dlugosc = 
-
-	};
-	struct Prostokat {
-		int bok_1 = 12;
-		int bok_2 = 34;
-	};
-
-	Prostokat fiatRect(int, int);
-
+int main() {
+    //zadanie_1();
+	zadanie_2();
 }
-	int Pole(Prostokat);
-	int Pole(Prostokat) {
-		tmp.a.dlugosc =
-*/
+//**********
+void zadanie_1() {
+	struct Point {
+		int x, y;
+	};
 
-	// zadanie 3
+	Point punkcik;
+	
+
+	cout << "Podaj wartosc x: ";
+	cin >> punkcik.x;
+
+	cout << "Podaj wartosc y: ";
+	cin >> punkcik.y;
+
+	cout << "Wspolrzedne twojego punktu to (" << punkcik.x << " " << punkcik.y << ")." << endl;
+}
+//**********
+
+struct Prostokat {
+	double a;
+	double b;
+};
+double pole(Prostokat p);
+
+void zadanie_2() {
+	Prostokat prostokat;
+
+	cout << "Podaj dlugosc boku a: ";
+	cin >> prostokat.a;
+
+	cout << "Podaj dlugosc boku b: ";
+	cin >> prostokat.b;
+
+	cout << "Pole prostokata wynosi: " << pole(prostokat) << endl;
+}
+
+double pole(Prostokat p) {
+	return p.a * p.b;
+}
+//**********
+
+// zadanie 3
 
 
 /*
@@ -90,7 +104,7 @@ int main() {
 
 // zadanie 5
 
-struct Produkt {
+/*struct Produkt {
 	string nazwa_produktu = " ";
 	double cena_produktu;
 	int liczba_w_magazynie; 
@@ -100,4 +114,4 @@ int main() {
 	Produkt produkt1 = { "Mleko sojowe", 8.99, 156};
 	Produkt produkt2 = { "Groszek w puszce", 4.99, 765 };
 	Produkt produkt3 = { " Musztarda ", 6.99, 899 };
-}
+}*/
