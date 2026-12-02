@@ -1,12 +1,20 @@
 ﻿#include <iostream>
+#include <iomanip>
 using namespace std;
+
 
 void zadanie_1();
 void zadanie_2();
+void zadanie_3();
+void zadanie_4();
+void zadanie_5();
 
 int main() {
     //zadanie_1();
-	zadanie_2();
+	//zadanie_2();
+	//zadanie_3();
+	//zadanie_4();
+	zadanie_5();
 }
 //**********
 void zadanie_1() {
@@ -50,41 +58,63 @@ double pole(Prostokat p) {
 }
 //**********
 
-// zadanie 3
-
-
-/*
 struct Trojkat {
 	double a;
-	double b;
-	double c; 
+	double b; 
+	double c;
 };
+void przepisz(Trojkat trojkat_1, Trojkat* trojkat_2);
+	
+void zadanie_3() {
+	Trojkat trojkat_1;
+	Trojkat trojkat_2;
 
-void przepisz(struct trojkat trojkat_1, struct trojkat trojkat_2) {
+
+	
+	cout << "Pierwszy trojkat: " << endl;
+	cout << "Podaj dlugosc boku a: ";
+	cin >> trojkat_1.a;
+
+	cout << "Podaj dlugosc boku b: ";
+	cin >> trojkat_1.b;
+
+	cout << "Podaj dlugosc boku c: ";
+	cin >> trojkat_1.c;
+
+
+	cout << "Drugi trojkat: " << endl;
+	cout << "Podaj dlugosc boku a: ";
+	cin >> trojkat_2.a;
+
+	cout << "Podaj dlugosc boku b: ";
+	cin >> trojkat_2.b;
+
+	cout << "Podaj dlugosc boku c: ";
+	cin >> trojkat_2.c;
+
+	przepisz(trojkat_1, &trojkat_2);
+
+	cout << "Trojkat 2 po przepisaniu: " << endl;
+	cout << "a = " << trojkat_2.a << endl;
+	cout << "b = " << trojkat_2.b << endl;
+	cout << "c = " << trojkat_2.c << endl;
+
+}
+void przepisz(Trojkat trojkat_1, Trojkat* trojkat_2) {
 	*trojkat_2 = trojkat_1;
 }
+//**********
 
-int main() {
-	struct trojkat t1 = { 5.5, 6.4, 7.7 };
-	struct trojkat t2 = { 3.6, 5.8, 7.3 };
-
-
-przepisz(t1, &t2);
-
-cout << "Boki trojkata po skopiowaniu: " << t2.a, t2.b, t2.c;
-}
-*/
-
-/*struct Ksiazka {
-	string Tytul = " ";
-	string Autor = " ";
+struct Ksiazka {
+	string Tytul;
+	string Autor;
 	int Rok_wydania;
 	int Liczba_stron;
 
 };
-int main() {
-	Ksiazka ksiazka1 = { " Szklany klosz ", " Sylvia Plath ", 1932, 388 };
-	Ksiazka ksiazka2 = { " Lapvona ", "Odessa Mosfeg ", 2023, 467 };
+void zadanie_4(){
+	Ksiazka ksiazka1 = { " Szklany klosz ", " Sylvia Plath ", 1963, 344 };
+	Ksiazka ksiazka2 = { " Lapvona ", "Ottessa Moshfegh ", 2022, 304 };
 
 	cout << "Ksiazka 1" << endl;
 	cout << "Tytul: " << ksiazka1.Tytul << endl;
@@ -99,19 +129,35 @@ int main() {
 	cout << "Autor: " << ksiazka2.Autor << endl;
 	cout << "Rok wydania: " << ksiazka2.Rok_wydania << endl;
 	cout << "Liczba stron: " << ksiazka2.Liczba_stron << endl;
-}*/
+}
+//**********
 
-
-// zadanie 5
-
-/*struct Produkt {
-	string nazwa_produktu = " ";
-	double cena_produktu;
-	int liczba_w_magazynie; 
+struct Produkt {
+	string nazwa_produktu;
+	double cena;
+	int liczba_w_magazynie;
 };
 
-int main() {
-	Produkt produkt1 = { "Mleko sojowe", 8.99, 156};
-	Produkt produkt2 = { "Groszek w puszce", 4.99, 765 };
-	Produkt produkt3 = { " Musztarda ", 6.99, 899 };
-}*/
+void zadanie_5() {
+	Produkt produkty[5];
+	double cena_wszystkiego = 0;
+
+	for (int i = 0; i < 5; i++) {
+		cout << "Produkt " << i + 1 << endl;
+		
+		cout << "Nazwa: ";
+		cin >> produkty[i].nazwa_produktu;
+
+		cout << "Cena: ";
+		cin >> produkty[i].cena;
+
+		cout << "Liczba sztuk: ";
+		cin >> produkty[i].liczba_w_magazynie;
+
+		cout << endl;
+	}
+
+	cout << setw(25) << " Tabela prodduktow " << endl;
+	cout << setw(25) << " Nazwa Cena Sztuk " << endl;
+
+}
