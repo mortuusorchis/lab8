@@ -9,13 +9,15 @@ void zadanie_2();
 void zadanie_3();
 void zadanie_4();
 void zadanie_5();
+void zadanie_6();
 
 int main() {
     //zadanie_1();
 	//zadanie_2();
 	//zadanie_3();
 	//zadanie_4();
-	zadanie_5();
+	//zadanie_5();
+	zadanie_6();
 }
 //**********
 void zadanie_1() {
@@ -172,4 +174,76 @@ void zadanie_5() {
 	}
 	cout << endl;
 	cout << "Laczna wartosc magazynu wynosi: " << cena_wszystkiego << endl;
+}
+//**********
+
+struct Student {
+	string Imie;
+	string Nazwisko;
+	double ocena_koncowa;
+};
+
+double srednia_ocen(Student studenci[]);
+
+void zadanie_6() {
+	Student studenci[5];
+
+	for (int i = 0; i < 5; i++) {
+		cout << "Student" << i + 1 << endl;
+		
+		cout << "Imie: ";
+		cin >> studenci[i].Imie;
+
+		cout << "Nazwisko: ";
+		cin >> studenci[i].Nazwisko;
+
+		cout << "Ocena koncowa: ";
+		cin >> studenci[i].ocena_koncowa;
+
+		cout << endl;
+	}
+	
+	cout << setw(25) << " Lista uczniow " << endl;
+	cout << endl;
+	cout << left << setw(20) << "Imie" << setw(25) << "Nazwisko" << setw(10) << "Ocena koncowa" << endl;
+
+	for (int i = 0; i < 5; i++) {
+
+		cout << left << setw(25) << studenci[i].Imie;
+		cout << left << setw(15) << studenci[i].Nazwisko;
+		cout << left << setw(15) << studenci[i].ocena_koncowa << endl;
+
+	
+	}
+	cout << endl;
+
+	cout << "Srednia ocen studentow wynosi: " << srednia_ocen(studenci);
+
+	double min = studenci[0].ocena_koncowa;
+	double max = studenci[0].ocena_koncowa;
+
+	for (int i = 0; i < 5; i++) {
+		if (studenci[i].ocena_koncowa > max) {
+			max = studenci[i].ocena_koncowa;
+		}
+
+		if (studenci[i].ocena_koncowa < min) {
+			min = studenci[i].ocena_koncowa;
+		}
+		cout << "Najwyzsza otrzymana ocena to " << max << " i otrzymalx ja " << studenci[i].ocena_koncowa;
+		cout << "Majnizsza otrzymana ocena to " << min << " i otrzymalx ja " << studenci[i].ocena_koncowa;
+	}
+
+	
+
+}
+
+double srednia_ocen(Student studenci[]) {
+
+	double suma = 0; 
+
+	for (int i = 0; i < 5; i++) {
+		suma += studenci[i].ocena_koncowa;
+	}
+	return suma / 5;
 }
