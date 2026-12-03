@@ -3,13 +3,17 @@
 #include <string>
 using namespace std;
 
-
 void zadanie_1();
 void zadanie_2();
 void zadanie_3();
 void zadanie_4();
 void zadanie_5();
 void zadanie_6();
+void zadanie_7();
+void zadanie_8();
+void zadanie_9();
+void zadanie_10();
+void zadanie_11();
 
 int main() {
     //zadanie_1();
@@ -17,7 +21,12 @@ int main() {
 	//zadanie_3();
 	//zadanie_4();
 	//zadanie_5();
-	zadanie_6();
+	//zadanie_6();
+	//zadanie_7();
+	//zadanie_8();
+	//zadanie_9();
+	//zadanie_10();
+	zadanie_11();
 }
 //**********
 void zadanie_1() {
@@ -189,7 +198,7 @@ void zadanie_6() {
 	Student studenci[5];
 
 	for (int i = 0; i < 5; i++) {
-		cout << "Student" << i + 1 << endl;
+		cout << "Student " << i + 1 << endl;
 		
 		cout << "Imie: ";
 		cin >> studenci[i].Imie;
@@ -205,37 +214,51 @@ void zadanie_6() {
 	
 	cout << setw(25) << " Lista uczniow " << endl;
 	cout << endl;
-	cout << left << setw(20) << "Imie" << setw(25) << "Nazwisko" << setw(10) << "Ocena koncowa" << endl;
+	cout << left << setw(20) << "Imie" << setw(20) << "Nazwisko" << setw(15) << "Ocena koncowa" << endl;
 
 	for (int i = 0; i < 5; i++) {
 
-		cout << left << setw(25) << studenci[i].Imie;
-		cout << left << setw(15) << studenci[i].Nazwisko;
+		cout << left << setw(20) << studenci[i].Imie;
+		cout << left << setw(20) << studenci[i].Nazwisko;
 		cout << left << setw(15) << studenci[i].ocena_koncowa << endl;
 
 	
 	}
 	cout << endl;
 
-	cout << "Srednia ocen studentow wynosi: " << srednia_ocen(studenci);
+	double srednia = srednia_ocen(studenci);
+	cout << "Srednia ocen studentow wynosi: " << srednia << endl;
 
-	double min = studenci[0].ocena_koncowa;
-	double max = studenci[0].ocena_koncowa;
+	Student* minStudent = &studenci[0]; // Tworzymy wskaźnik minStudent, który może przechowuje adres struktury Student
+// Na początku przypisujemy mu adres pierwszego elementu tablicy studenci.
+	Student* maxStudent = &studenci[0];
+
+	for (int i = 1; i < 5; i++) {
+
+		if (studenci[i].ocena_koncowa > (*maxStudent).ocena_koncowa) { //*maxStudent --> weź obiekt Student znajdujacy się pod tym adresem
+			maxStudent = &studenci[i];
+		}
+		if (studenci[i].ocena_koncowa < (*minStudent).ocena_koncowa) {
+			minStudent = &studenci[i];
+		}
+	}
+	
+	cout << "Najwyzsza otrzymana ocena to: " << (*maxStudent).ocena_koncowa;
+	cout << " i otrzymalx ja " << (*maxStudent).Imie << " " << (*maxStudent).Nazwisko << endl;
+
+	cout << "Najnizsza otrzymana ocena to: " << (*minStudent).ocena_koncowa;
+	cout << " i otrzymalx ja " << (*minStudent).Imie << " " << (*minStudent).Nazwisko << endl;
+
+	cout << endl;
+
+	cout << "Uczniowie, ktorzy otrzymali wieksza ocene koncowa niz srednia: " << endl;
 
 	for (int i = 0; i < 5; i++) {
-		if (studenci[i].ocena_koncowa > max) {
-			max = studenci[i].ocena_koncowa;
-		}
 
-		if (studenci[i].ocena_koncowa < min) {
-			min = studenci[i].ocena_koncowa;
+		if (studenci[i].ocena_koncowa > srednia) {
+			cout << studenci[i].Imie << " " << studenci[i].Nazwisko << endl;
 		}
-		cout << "Najwyzsza otrzymana ocena to " << max << " i otrzymalx ja " << studenci[i].ocena_koncowa;
-		cout << "Majnizsza otrzymana ocena to " << min << " i otrzymalx ja " << studenci[i].ocena_koncowa;
 	}
-
-	
-
 }
 
 double srednia_ocen(Student studenci[]) {
@@ -246,4 +269,240 @@ double srednia_ocen(Student studenci[]) {
 		suma += studenci[i].ocena_koncowa;
 	}
 	return suma / 5;
+}
+
+//*********
+
+struct DataUrodzenia {
+	int dzien;
+	string miesiac;
+	int rok;
+};
+	
+struct Osoba {
+	string imie;
+	string nazwisko;
+	DataUrodzenia data_urodzenia;
+
+};
+void zadanie_7() {
+	Osoba osoba;
+
+	cout << "Podaj swoje dane osobowe: " << endl;
+
+	cout << "Imie: ";
+	cin >> osoba.imie;
+
+	cout << "Nazwisko: "; 
+	cin >> osoba.nazwisko;
+
+	cout << "Data urodzin: " << endl;
+	cout << "Dzien: ";
+	cin >> osoba.data_urodzenia.dzien;
+	cout << "Miesiac: ";
+	cin >> osoba.data_urodzenia.miesiac;
+	cout << "Rok: ";
+	cin >> osoba.data_urodzenia.rok;
+
+	cout << endl;
+	cout << "Dane osobowe: " << endl;
+	cout << endl;
+	cout << "Imie: " << osoba.imie << endl;
+	cout << "Nazwisko: " << osoba.nazwisko << endl;
+
+	cout << endl;
+	cout << "Data urodzenia: " << endl;
+	cout << endl;
+	cout << osoba.data_urodzenia.dzien << " ";
+	cout << osoba.data_urodzenia.miesiac << " ";
+	cout << osoba.data_urodzenia.rok;
+}
+//**********
+
+struct Punkt {
+	int x;
+	int y;
+};
+
+Punkt utworzPunkt(int x, int y);
+
+void zadanie_8() {
+	int x1, x2;
+	int y1, y2;
+
+	cout << "Podaj wspolrzedne pierwszego punktu: " << endl;
+	cout << "x = ";
+	cin >> x1;
+	cout << "y = ";
+	cin >> y1;
+
+	cout << "Podaj wspolrzedne drugiego punktu: " << endl;
+	cout << "x = ";
+	cin >> x2;
+	cout << "y = ";
+	cin >> y2;
+	
+	Punkt punkt1 = utworzPunkt(x1, y1);
+	Punkt punkt2 = utworzPunkt(x2, y2);
+
+	cout << "Punkt 1: (" << punkt1.x << ", " << punkt1.y << ")" << endl;
+	cout << "Punkt 2: (" << punkt2.x << ", " << punkt2.y << ")" << endl;
+}
+
+Punkt utworzPunkt(int x, int y) {
+	Punkt punkt;
+
+	punkt.x = x;
+	punkt.y = y;
+
+	return punkt;
+}
+//**********
+
+struct Pracownik {
+	string imie;
+	string nazwisko;
+	double wynagrodzenie;
+};
+
+// Funkcja otrzymuje:
+// 1. adres obiektu typu Pracownik (wskaźnik)
+// 2. wartość procentowej podwyżki
+void podwyzka(Pracownik* osoba, double procent);
+
+void zadanie_9() {
+
+	Pracownik pracownik;  // tworzenie obiektu typu Pracownik
+
+	cout << "Podaj dane pracownika: " << endl;
+
+	cout << "Imie: ";
+	cin >> pracownik.imie;
+
+	cout << "Nazwisko: ";
+	cin >> pracownik.nazwisko;
+
+	cout << "Wynagrodzenie: ";
+	cin >> pracownik.wynagrodzenie;
+
+	double procent;
+
+	cout << "Podaj procent podwyzki: ";
+	cin >> procent;
+
+
+	// Operator & pobiera adres obiektu pracownik.
+	// Adres  zostanie przekazany do parametru Pracownik* osoba w funkcji podwyzka()
+	podwyzka(&pracownik, procent);
+
+	cout << "Wynagrodzenie po podwyze: " << pracownik.wynagrodzenie << endl;
+
+}
+
+// osoba jest wskaźnikiem, czyli przechowuje adres obiektu pracownik.
+// Operator -> pozwala dostać się do pola struktury znajdującej się pod tym adresem.
+void podwyzka(Pracownik* osoba, double procent) {
+	
+	osoba->wynagrodzenie = osoba->wynagrodzenie * (1 + procent / 100);
+}
+//**********
+
+struct Samochod {
+	string marka;
+	string model;
+	int rok_produkcji;
+	double przebieg;
+};
+
+void zadanie_10() {
+	Samochod* samochod = new Samochod;
+
+	cout << "Podaj parametry swojego samochodu: " << endl;
+
+	cout << "Marka: ";
+	cin >> (*samochod).marka;
+
+	cout << "Model: ";
+	cin >> (*samochod).model;
+
+	cout << "Rok produkcji: ";
+	cin >> (*samochod).rok_produkcji;
+
+	cout << "Przebieg: ";
+	cin >> (*samochod).przebieg;
+
+	cout << endl;
+
+	cout << "A oto teraz cala prawda o twoim samochodzie: " << endl;
+	cout << endl;
+	cout << "Marka: " << samochod->marka << "  ";
+	cout << "Model: " << samochod->model << "  ";
+	cout << "Rok produkcji: " << samochod->rok_produkcji << "  ";
+	cout << "Przebieg:" << samochod->przebieg;
+	cout << endl;
+
+	delete samochod;
+}
+//**********
+
+struct Pracownik1 {
+	string imie;
+	string nazwisko;
+	double wynagrodzenie;
+};
+void zadanie_11() {
+
+	int liczba_pracownikow;
+	cout << "Podaj ile masz pracownikow: " << endl;
+	cin >> liczba_pracownikow;
+
+	Pracownik1* pracownicy = new Pracownik1[liczba_pracownikow];
+
+	cout << "Wypelnij dane swoich pracownikow: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < liczba_pracownikow; i++) {
+
+		cout << "Pracownik " << i + 1 << endl;
+
+		cout << "Imie: ";
+		cin >> pracownicy[i].imie;
+
+		cout << "Nazwisko: ";
+		cin >> pracownicy[i].nazwisko;
+
+		cout << "Wynagrodzenie: ";
+		cin >> pracownicy[i].wynagrodzenie;
+
+		cout << endl;
+	}
+	cout << endl;
+
+	cout << "Tabela z danymi twoich pracownikow: " << endl;
+
+	cout << left << setw(20) << "Imie: " << setw(20) << "Nazwisko: " << setw(15) << "Wynagrodzenie: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < liczba_pracownikow; i++) {
+
+		cout << left << setw(20) << pracownicy[i].imie;
+		cout << left << setw(20) << pracownicy[i].nazwisko;
+		cout << left << setw(15) << pracownicy[i].wynagrodzenie << endl;
+
+	}
+	cout << endl;
+
+    double suma = 0; 
+
+	for (int i = 0; i < liczba_pracownikow; i++) {
+
+		suma += pracownicy[i].wynagrodzenie;
+	}
+	double srednie_wynagrodzenie = suma / liczba_pracownikow;
+
+	cout << "Srednie wynagrodzenie: " << srednie_wynagrodzenie << endl;
+
+	delete[] pracownicy;
+
+
 }
