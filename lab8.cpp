@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <iomanip>
+#include <string>
 using namespace std;
 
 
@@ -146,7 +147,7 @@ void zadanie_5() {
 		cout << "Produkt " << i + 1 << endl;
 		
 		cout << "Nazwa: ";
-		cin >> produkty[i].nazwa_produktu;
+		getline(cin >> ws, produkty[i].nazwa_produktu);
 
 		cout << "Cena: ";
 		cin >> produkty[i].cena;
@@ -158,6 +159,17 @@ void zadanie_5() {
 	}
 
 	cout << setw(25) << " Tabela prodduktow " << endl;
-	cout << setw(25) << " Nazwa Cena Sztuk " << endl;
+	cout << endl;
+	cout << left << setw(25) << "Nazwa" << setw(15) << "Cena" << setw(15) << "Sztuk"  << endl;
 
+	for (int i = 0; i < 5; i++) {
+
+		cout << left << setw(25) << produkty[i].nazwa_produktu;
+		cout << left << setw(15) << produkty[i].cena;
+		cout << left << setw(15) << produkty[i].liczba_w_magazynie << endl;
+
+		cena_wszystkiego += produkty[i].cena * produkty[i].liczba_w_magazynie;
+	}
+	cout << endl;
+	cout << "Laczna wartosc magazynu wynosi: " << cena_wszystkiego << endl;
 }
