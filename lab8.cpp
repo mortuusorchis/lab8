@@ -14,6 +14,9 @@ void zadanie_8();
 void zadanie_9();
 void zadanie_10();
 void zadanie_11();
+void zadanie_12();
+void zadanie_13();
+void zadanie_14();
 
 int main() {
     //zadanie_1();
@@ -26,7 +29,10 @@ int main() {
 	//zadanie_8();
 	//zadanie_9();
 	//zadanie_10();
-	zadanie_11();
+	//zadanie_11();
+	//zadanie_12();
+	//zadanie_13();
+	zadanie_14();
 }
 //**********
 void zadanie_1() {
@@ -503,6 +509,200 @@ void zadanie_11() {
 	cout << "Srednie wynagrodzenie: " << srednie_wynagrodzenie << endl;
 
 	delete[] pracownicy;
-
-
 }
+//**********
+
+struct Produkt1 {
+	string nazwa_produktu1;
+	double cena1;
+	int liczba_w_magazynie1;
+};
+
+Produkt1* znajdzProdukt1(Produkt1* tab, int n, string nazwa1); 
+// prototyp funkcji, która będzie przeszukiwac tablicę produktów i zwróci adres znalezionego produktu
+// funckcja zwróci wskaźnik do obiektu typu Produkt1
+// parametr tab jest wskaźnikiem i będzie przechowywał adres pierwszego elementu tablicy produktów
+void zadanie_12() {
+
+	int rozmiar;
+
+	cout << "Podaj ile masz produktow: ";
+	cin >> rozmiar;
+
+	Produkt1* produkty1 = new Produkt1[rozmiar];
+	// new tworzy dynamiczną tablicę produktów
+	// Produkt1* oznacza wskaźnik a produkt1 będzie przechowywał adres pierwszego elementu
+	// utworzonej tablicy
+
+	double cena_wszystkiego = 0;
+
+	// wczytanie danych produktów
+	for (int i = 0; i < rozmiar; i++) {
+		cout << "Produkt " << i + 1 << endl;
+
+		cout << "Podaj nazwe szukanego produktu: ";
+		getline(cin >> ws, produkty1[i].nazwa_produktu1);
+
+		cout << "Cena: ";
+		cin >> produkty1[i].cena1;
+
+		cout << "Liczba sztuk: ";
+		cin >> produkty1[i].liczba_w_magazynie1;
+
+		cout << endl;
+	}
+
+	cout << setw(30) << " Tabela prodduktow " << endl;
+	cout << endl;
+	cout << left << setw(25) << "Nazwa" << setw(15) << "Cena" << setw(15) << "Sztuk" << endl;
+
+	// wyświetlanie wszytskich produktów
+	for (int i = 0; i < rozmiar; i++) {
+
+		cout << left << setw(25) << produkty1[i].nazwa_produktu1;
+		cout << left << setw(15) << produkty1[i].cena1;
+		cout << left << setw(15) << produkty1[i].liczba_w_magazynie1 << endl;
+
+		cena_wszystkiego += produkty1[i].cena1 * produkty1[i].liczba_w_magazynie1;
+	}
+	cout << endl;
+	cout << "Laczna wartosc magazynu wynosi: " << cena_wszystkiego << endl;
+	cout << endl;
+
+	string nazwa1;
+
+	cout << "Podaj nazwe produktu do wyszukania: ";
+	getline(cin >> ws, nazwa1);
+
+	// wywołanie funkcji wyszukiwania
+	// produkty1 przekazuje adres pierwszego elementu tablicy produktów
+	// Funkcja zwróci adres znalezionego produktu lub nullptr
+	Produkt1* znaleziony = znajdzProdukt1(produkty1, rozmiar, nazwa1);
+
+	cout << endl;
+	if (znaleziony != nullptr) {
+		cout << "Znaleziono produkt: ";
+
+		cout << "Nazwa: " << znaleziony->nazwa_produktu1 << endl;
+		cout << "Cena: " << znaleziony->cena1 << endl;
+		cout << "Liczba sztuk: " << znaleziony->liczba_w_magazynie1 << endl;
+	}
+
+	else {
+		cout << "Nie znaleziono takiego produktu. " << endl;
+	}
+	delete[] produkty1;
+}
+// funkcja wyszukująca produkt 
+ Produkt1* znajdzProdukt1(Produkt1* tab, int n, string nazwa1) {
+
+	 for (int i = 0; i < n; i++) {
+		 if (tab[i].nazwa_produktu1 == nazwa1) {
+
+			 // tab[i] oznacza znaleziony produkt a operator & pobiera adres tego produktu
+			 // return zwraca ten adres do funkcji zadanie_12()
+			 return &tab[i];
+		 }
+	 }
+	 return nullptr;
+}
+ //**********
+
+ struct Student2 {
+	 string imie2;
+	 string nazwisko2;
+	 double srednia_ocenn;
+ };
+ void zadanie_13() {
+
+	 Student2 student[10];
+
+	 cout << "Dane studenta: " << endl;
+	 for (int i = 0; i < 10; i++) {
+		 cout << "Imie: ";
+		 cin >> student[i].imie2;
+
+		 cout << "Nazwisko: ";
+		 cin >> student[i].nazwisko2;
+		 
+		 cout << "Srednia ocen: ";
+		 cin >> student[i].srednia_ocenn;
+		 cout << endl;
+
+	 }
+
+	 for (int i = 0; i < 9; i++) {
+
+		 for (int j = 0; j < 9; j++) {
+
+			 if (student[j].srednia_ocenn > student[j + 1].srednia_ocenn) {
+				 swap(student[j], student[j + 1]);
+			 }
+		 }
+	 }
+	 cout << endl;
+	 cout << "Posortowana lista studentow: " << endl;
+
+	 for (int i = 0; i < 10; i++) {
+		 cout << student[i].imie2 << " ";
+		 cout << student[i].nazwisko2 << " ";
+		 cout << student[i].srednia_ocenn << endl;
+		 cout << endl;
+	 }
+ }
+ //**********
+
+ struct Osoba2 {
+	 string imiee;
+	 string nazwiskoo;
+	 int liczba_rodzenstwa;
+	 int liczba_potomstwa;
+ };
+ void zadanie_14() {
+
+	 const int rozmiar = 4; 
+
+	 Osoba2* osoba2 = new Osoba2[rozmiar];
+
+	 cout << "Podaj dane: " << endl;
+
+	 for (int i = 0; i < rozmiar; i++) {
+		 cout << "Osoba " << i + 1 << endl;
+		
+		 cout << "Imie: ";
+		 cin >> osoba2[i].imiee;
+
+		 cout << "Nazwisko: ";
+		 cin >> osoba2[i].nazwiskoo;
+
+		 cout << "Liczba posiadanego rodzenstwa: ";
+		 cin >> osoba2[i].liczba_rodzenstwa;
+
+		 cout << "Liczba posiadanego potomstwa: ";
+		 cin >> osoba2[i].liczba_potomstwa;
+		 cout << endl;
+
+	 }
+
+	 cout << setw(60) << "Tabela danych" << endl;
+	 cout << left << setw(15) << "Imie " << setw(20) << "Nazwisko " << setw(20) << "Liczba rodzenstwa " <<  setw(15) << "Liczba potomstwa " << endl;
+	 for (int i = 0; i < rozmiar; i++) {
+		 int indeks = i + 1;
+
+		 cout << left << setw(15) << osoba2[i].imiee;
+		 cout << left << setw(20) << osoba2[i].nazwiskoo;
+		 cout << left << setw(20) << osoba2[i].liczba_rodzenstwa;
+		 cout << left << setw(15) << osoba2[i].liczba_potomstwa;
+		 cout << endl;
+	 }
+
+	 cout << endl;
+	 cout << "Osoby spelniajace warunek: " << endl;
+
+	 for (int i = 0; i < rozmiar; i++) {
+		 if (osoba2[i].liczba_rodzenstwa + 1 == osoba2[i].liczba_potomstwa) {
+			 cout << osoba2[i].imiee << " " << osoba2[i].nazwiskoo << endl;
+		 }
+	 }
+	 delete[] osoba2;
+ }
